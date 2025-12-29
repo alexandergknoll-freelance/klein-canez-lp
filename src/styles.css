@@ -1,0 +1,26 @@
+@import "tailwindcss" source("../.");
+@source not "../node_modules";
+
+@font-face {
+  font-family: 'Pitch Sans';
+  src: url('/fonts/pitch-sans-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Pitch Sans', system-ui, -apple-system, sans-serif;
+
+  --color-stone-50: #f3f1ee;
+  --color-stone-100: #eeebe6;
+  --color-stone-200: #dbd6cd;
+  --color-stone-300: #c4baad;
+  --color-stone-400: #ac9b8b;
+  --color-stone-500: #9b8674;
+  --color-stone-600: #8e7768;
+  --color-stone-700: #776157;
+  --color-stone-800: #62514a;
+  --color-stone-900: #50443e;
+  --color-stone-950: #2a2220;
+}
