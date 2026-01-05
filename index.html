@@ -30,6 +30,23 @@
 
     <!-- CSS -->
     <link href="/dist/styles.css" rel="stylesheet">
+    <style>
+        #wordmark,
+        #image,
+        #content {
+            opacity: 0;
+        }
+
+        #wordmark path {
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        #image,
+        #content {
+            transition: opacity 1s ease-in-out;
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col bg-stone-50 text-black">
     <!-- Skip to main content link for accessibility -->
@@ -41,7 +58,7 @@
         <!-- Wordmark/Logo -->
         <h1 class="text-center py-[44px]">
             <a href="/">
-                <svg class="block w-[104px] mx-auto" width="104" height="92" viewBox="0 0 104 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg id="wordmark" class="block w-[104px] mx-auto" width="104" height="92" viewBox="0 0 104 92" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12.4845 14.311H10.4523L5.29003 7.20549L2.7069 9.79259V14.311H1.05402V0H2.7069V7.32945H3.15805L10.2287 0H12.4605L6.77124 5.72601V6.37778L12.4885 14.311H12.4845Z" fill="currentColor"/>
                     <path d="M25.8952 0.051981V12.2277L26.4701 12.8035H34.2914V14.359H24.2383V0.051981H25.8912H25.8952Z" fill="currentColor"/>
                     <path d="M48.4686 7.70932V12.2277L49.0316 12.8035H57.1563V14.359H46.8517V0.051981H56.9087V1.60744H49.0276L48.4646 2.18324V6.14986H55.8308V7.70532H48.4646L48.4686 7.70932Z" fill="currentColor"/>
@@ -69,6 +86,7 @@
 
         <!-- Main Image -->
         <img
+            id="image"
             src="/images/hero.jpg"
             alt="Descriptive alt text for the image"
             class="max-w-full h-auto aspect-square object-cover object-center w-[800px]"
@@ -77,7 +95,7 @@
         >
 
         <!-- Content Paragraph -->
-        <div class="text-center font-medium leading-none space-y-5 max-w-[438px] py-[44px]">
+        <div id="content" class="text-center font-medium leading-none space-y-5 max-w-[438px] py-[44px]">
             <p>
                 A collaborative practice creating thoughtful, lasting spaces.
             </p>
@@ -87,5 +105,51 @@
             </p>
         </div>
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const wordmark = document.getElementById('wordmark');
+            const image = document.getElementById('image');
+            const content = document.getElementById('content');
+            const paths = Array.from(wordmark.querySelectorAll('path'));
+
+            // Shuffle array using Fisher-Yates algorithm
+            function shuffle(array) {
+                const shuffled = [...array];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                return shuffled;
+            }
+
+            // Animate paths in random order
+            const shuffledPaths = shuffle(paths);
+            const staggerDelay = 100; // ms between each letter
+
+            // Show wordmark container immediately (but paths are still hidden)
+            wordmark.style.opacity = '1';
+
+            // Animate each path with stagger
+            shuffledPaths.forEach((path, index) => {
+                setTimeout(() => {
+                    path.style.opacity = '1';
+                }, index * staggerDelay);
+            });
+
+            // Calculate total time for all letters to appear
+            const wordmarkDuration = shuffledPaths.length * staggerDelay + 600; // +600ms for last letter's transition
+
+            // Fade in image after wordmark completes
+            setTimeout(() => {
+                image.style.opacity = '1';
+            }, wordmarkDuration + 200); // +200ms pause
+
+            // Fade in content after image completes
+            setTimeout(() => {
+                content.style.opacity = '1';
+            }, wordmarkDuration + 200 + 1000 + 200); // +1000ms for image transition, +200ms pause
+        });
+    </script>
 </body>
 </html>
